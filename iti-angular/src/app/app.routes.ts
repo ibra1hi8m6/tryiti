@@ -1,0 +1,18 @@
+import{Routes}from'@angular/router';import{authGuard}from'./core/guards/auth.guard';import{roleGuard}from'./core/guards/role.guard';
+import{LoginComponent}from'./features/auth/login/login.component';import{RegisterComponent}from'./features/auth/register/register.component';import{LogoutComponent}from'./features/auth/logout/logout.component';import{MainLayoutComponent}from'./features/layout/main-layout/main-layout.component';import{HomeComponent}from'./features/home/home.component';
+import{StudentListComponent}from'./features/students/student-list/student-list.component';import{StudentAddComponent}from'./features/students/student-add/student-add.component';import{StudentEditComponent}from'./features/students/student-edit/student-edit.component';import{StudentDetailsComponent}from'./features/students/student-details/student-details.component';
+import{DepartmentListComponent}from'./features/departments/department-list/department-list.component';import{DepartmentAddComponent}from'./features/departments/department-add/department-add.component';import{DepartmentEditComponent}from'./features/departments/department-edit/department-edit.component';import{DepartmentDetailsComponent}from'./features/departments/department-details/department-details.component';
+import{CourseListComponent}from'./features/courses/course-list/course-list.component';import{CourseAddComponent}from'./features/courses/course-add/course-add.component';import{CourseEditComponent}from'./features/courses/course-edit/course-edit.component';import{CourseDetailsComponent}from'./features/courses/course-details/course-details.component';
+import{InstructorListComponent}from'./features/instructors/instructor-list/instructor-list.component';import{TopicListComponent}from'./features/topics/topic-list/topic-list.component';import{StudentGradesComponent}from'./features/student-grades/student-grades/student-grades.component';import{InstructorCoursesComponent}from'./features/instructor-courses/instructor-courses/instructor-courses.component';import{DepartmentCoursesComponent}from'./features/department-courses/department-courses/department-courses.component';
+
+const admin={canActivate:[roleGuard],data:{roles:['Admin']}};
+export const routes:Routes=[
+ {path:'login',component:LoginComponent},{path:'register',component:RegisterComponent},{path:'logout',component:LogoutComponent},
+ {path:'home',component:MainLayoutComponent,canActivate:[authGuard],children:[
+  {path:'',component:HomeComponent},
+  {path:'students/list',component:StudentListComponent,...admin},{path:'students/add',component:StudentAddComponent,...admin},{path:'students/details/:id',component:StudentDetailsComponent,...admin},{path:'students/edit/:id',component:StudentEditComponent,...admin},
+  {path:'departments/list',component:DepartmentListComponent,...admin},{path:'departments/add',component:DepartmentAddComponent,...admin},{path:'departments/details/:id',component:DepartmentDetailsComponent,...admin},{path:'departments/edit/:id',component:DepartmentEditComponent,...admin},
+  {path:'courses/list',component:CourseListComponent,...admin},{path:'courses/add',component:CourseAddComponent,...admin},{path:'courses/details/:id',component:CourseDetailsComponent,...admin},{path:'courses/edit/:id',component:CourseEditComponent,...admin},
+  {path:'instructors',component:InstructorListComponent,...admin},{path:'topics',component:TopicListComponent,...admin},
+  {path:'student-grades',component:StudentGradesComponent},{path:'instructor-courses',component:InstructorCoursesComponent,canActivate:[roleGuard],data:{roles:['Admin','Instructor']}},{path:'department-courses',component:DepartmentCoursesComponent,...admin}
+ ]},{path:'',redirectTo:'login',pathMatch:'full'},{path:'**',redirectTo:'login'}];

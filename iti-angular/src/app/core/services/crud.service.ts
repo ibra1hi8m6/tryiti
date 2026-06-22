@@ -1,0 +1,2 @@
+import { HttpClient } from '@angular/common/http';
+export abstract class CrudService<T,TForm>{constructor(protected http:HttpClient,protected baseUrl:string){}getAll(){return this.http.get<T[]>(this.baseUrl)}getById(id:number){return this.http.get<T>(`${this.baseUrl}/${id}`)}add(model:TForm){return this.http.post<T>(this.baseUrl,model)}update(id:number,model:TForm){return this.http.put(`${this.baseUrl}/${id}`,model)}delete(id:number){return this.http.delete(`${this.baseUrl}/${id}`)}}

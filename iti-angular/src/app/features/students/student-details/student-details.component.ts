@@ -1,0 +1,2 @@
+import{Component,OnInit}from'@angular/core';import{ActivatedRoute,RouterLink}from'@angular/router';import{StudentService}from'../../../core/services/student.service';import{Student}from'../../../models/student';
+@Component({selector:'app-student-details',imports:[RouterLink],templateUrl:'./student-details.component.html'})export class StudentDetailsComponent implements OnInit{student?:Student;constructor(private route:ActivatedRoute,private service:StudentService){}ngOnInit(){this.service.getById(Number(this.route.snapshot.paramMap.get('id'))).subscribe(x=>this.student=x)}}

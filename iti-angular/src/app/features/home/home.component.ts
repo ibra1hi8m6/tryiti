@@ -1,0 +1,2 @@
+import{Component}from'@angular/core';import{RouterLink}from'@angular/router';import{AuthService}from'../../core/services/auth.service';
+@Component({selector:'app-home',imports:[RouterLink],templateUrl:'./home.component.html'})export class HomeComponent{constructor(public auth:AuthService){}destination(){return this.auth.getRole()==='Admin'?'/home/students/list':this.auth.getRole()==='Instructor'?'/home/instructor-courses':'/home/student-grades'}}

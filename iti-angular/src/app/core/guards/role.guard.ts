@@ -1,0 +1,1 @@
+import{inject}from'@angular/core';import{CanActivateFn,Router}from'@angular/router';import{AuthService}from'../services/auth.service';export const roleGuard:CanActivateFn=route=>{const auth=inject(AuthService),allowed=route.data['roles']as string[];return allowed.includes(auth.getRole()||'')||inject(Router).createUrlTree(['/home'])};

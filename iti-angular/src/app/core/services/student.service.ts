@@ -1,0 +1,2 @@
+import {Injectable} from '@angular/core';import{HttpClient}from'@angular/common/http';import{environment}from'../../../environments/environment';import{Student,StudentForm}from'../../models/student';import{CrudService}from'./crud.service';
+@Injectable({providedIn:'root'})export class StudentService extends CrudService<Student,StudentForm>{constructor(http:HttpClient){super(http,`${environment.apiUrl}/students`)}}

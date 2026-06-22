@@ -1,0 +1,2 @@
+import{Injectable}from'@angular/core';import{HttpClient}from'@angular/common/http';import{environment}from'../../../environments/environment';import{Course}from'../../models/course';
+@Injectable({providedIn:'root'})export class DepartmentCourseService{private baseUrl=`${environment.apiUrl}/departments`;constructor(private http:HttpClient){}getDepartmentCourses(id:number){return this.http.get<Course[]>(`${this.baseUrl}/${id}/courses`)}}

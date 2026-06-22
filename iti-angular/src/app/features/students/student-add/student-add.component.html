@@ -1,0 +1,1 @@
+<div class="page-heading"><div><h1>Add student</h1><p>Create a new student record.</p></div><a class="btn btn-light" routerLink="/home/students/list">Back</a></div>@if(error){<div class="alert alert-danger">{{error}}</div>}<section class="panel form-panel"><app-student-form [model]="model" [departments]="departments" (saved)="save($event)"/></section>

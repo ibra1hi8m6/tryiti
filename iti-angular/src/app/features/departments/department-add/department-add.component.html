@@ -1,0 +1,1 @@
+<div class="page-heading"><h1>Add department</h1><a class="btn btn-light" routerLink="/home/departments/list">Back</a></div>@if(error){<div class="alert alert-danger">{{error}}</div>}<section class="panel form-panel"><app-department-form [model]="model" (saved)="save($event)"/></section>

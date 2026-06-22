@@ -1,0 +1,1 @@
+<div class="page-heading"><h1>Edit course #{{id}}</h1><a class="btn btn-light" routerLink="/home/courses/list">Back</a></div>@if(model){<section class="panel form-panel"><app-course-form [model]="model" [topics]="topics" submitText="Update" (saved)="save($event)"/></section>}

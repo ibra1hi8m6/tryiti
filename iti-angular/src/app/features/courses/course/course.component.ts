@@ -1,0 +1,2 @@
+import{Component,EventEmitter,Input,Output}from'@angular/core';import{FormsModule}from'@angular/forms';import{CourseForm}from'../../../models/course';import{Topic}from'../../../models/topic';
+@Component({selector:'app-course-form',imports:[FormsModule],templateUrl:'./course.component.html'})export class CourseComponent{@Input({required:true})model!:CourseForm;@Input()topics:Topic[]=[];@Input()submitText='Save';@Output()saved=new EventEmitter<CourseForm>()}

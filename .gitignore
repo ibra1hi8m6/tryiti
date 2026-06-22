@@ -1,0 +1,9 @@
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+.npm-cache/
+.vs/
+.vscode/
+*.user
+*.suo

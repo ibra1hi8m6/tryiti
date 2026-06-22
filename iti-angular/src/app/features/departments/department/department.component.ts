@@ -1,0 +1,2 @@
+import{Component,EventEmitter,Input,Output}from'@angular/core';import{FormsModule}from'@angular/forms';import{DepartmentForm}from'../../../models/department';
+@Component({selector:'app-department-form',imports:[FormsModule],templateUrl:'./department.component.html'})export class DepartmentComponent{@Input({required:true})model!:DepartmentForm;@Input()submitText='Save';@Output()saved=new EventEmitter<DepartmentForm>()}

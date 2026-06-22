@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ITI.Api/ITI.Api.csproj" />
+  <Project Path="ITI.Business/ITI.Business.csproj" />
+  <Project Path="ITI.Data/ITI.Data.csproj" />
+</Solution>

@@ -1,0 +1,2 @@
+import{Injectable}from'@angular/core';import{HttpClient}from'@angular/common/http';import{environment}from'../../../environments/environment';import{Department,DepartmentForm}from'../../models/department';import{CrudService}from'./crud.service';
+@Injectable({providedIn:'root'})export class DepartmentService extends CrudService<Department,DepartmentForm>{constructor(http:HttpClient){super(http,`${environment.apiUrl}/departments`)}}
